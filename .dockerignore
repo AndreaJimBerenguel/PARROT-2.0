@@ -1,0 +1,6 @@
+.git/
+APK/
+PCAPs/
+output/
+tools/
+googleplay.conf

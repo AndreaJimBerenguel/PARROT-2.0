@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1
+# Build stage - compile CoreDNS from the fork (TLS key logging + doh3 plugin)
+FROM golang:1.24-alpine AS builder
+RUN apk add --no-cache git make gcc musl-dev
+
+ARG COREDNS_REPO=https://github.com/AndreaJimBerenguel/coredns_traffic_analysis.git
+# Branch name, or a full commit SHA to pin an exact version
+ARG COREDNS_REF=feature/tls-keylog-support
+
+ADD --keep-git-dir=true ${COREDNS_REPO}#${COREDNS_REF} /go/src/github.com/coredns/coredns
+WORKDIR /go/src/github.com/coredns/coredns
+# "make gen" forces plugin.cfg -> zplugin.go so doh3 is always compiled in
+RUN make gen && make
+
+# Runtime stage - Alpine with network tools
+FROM alpine:latest
+RUN apk add --no-cache ca-certificates tcpdump iptables iproute2
+COPY --from=builder /go/src/github.com/coredns/coredns/coredns /coredns
+RUN mkdir -p /etc/coredns /var/log/coredns /captures
+COPY Corefile /etc/coredns/Corefile
+COPY cert.pem /etc/coredns/cert.pem
+COPY key.pem /etc/coredns/key.pem
+EXPOSE 53/udp 53/tcp 853/tcp
+ENTRYPOINT ["/coredns"]
+CMD ["-conf", "/etc/coredns/Corefile"]

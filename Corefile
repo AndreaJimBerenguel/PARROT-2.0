@@ -1,0 +1,56 @@
+# Shared by every listener: resolve through Google Public DNS over DoH3.
+(upstream) {
+    # The emulator uses "dns.google" as Private DNS hostname, so Android speaks DoH3
+    # (its DoH client only talks to known providers). Pin it to the IPv4 addresses that
+    # the emulator container redirects to this server (no AAAA: the emulator has no IPv6).
+    hosts {
+        8.8.8.8 dns.google
+        8.8.4.4 dns.google
+        fallthrough
+    }
+
+    # Forward all queries to dns.google over DoH3 (HTTP/3 over QUIC, UDP 443)
+    doh3 . https://dns.google/dns-query {
+        bootstrap 8.8.8.8 8.8.4.4
+    }
+
+    # Log all DNS queries (decrypted)
+    log {
+        class all
+    }
+
+    # Cache DNS responses
+    cache 30
+
+    # Error logging
+    errors
+}
+
+# Standard DNS on port 53 (the device only uses it to resolve dns.google)
+.:53 {
+    import upstream
+}
+
+# DNS-over-TLS (DoT) on port 853 (Android's fallback when DoH3 fails)
+tls://.:853 {
+    tls /etc/coredns/cert.pem /etc/coredns/key.pem
+    import upstream
+}
+
+# DNS-over-HTTPS (DoH, HTTP/2) on TCP port 443
+https://.:443 {
+    tls /etc/coredns/cert.pem /etc/coredns/key.pem
+    import upstream
+}
+
+# DNS-over-HTTPS over HTTP/3 (DoH3) on UDP port 443 - used by the device
+https3://.:443 {
+    tls /etc/coredns/cert.pem /etc/coredns/key.pem
+    import upstream
+}
+
+# Prometheus metrics endpoint
+.:9153 {
+    prometheus
+    errors
+}

@@ -1,0 +1,14 @@
+# Generated / secrets
+cert.pem
+key.pem
+googleplay.conf
+# Large downloads (see README for URLs)
+commandlinetools-linux-*.zip
+mitmproxy-*.tar.gz
+tools/
+# Capture data
+APK/
+PCAPs/
+output/
+*.pcap
+*.apk

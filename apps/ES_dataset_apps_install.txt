@@ -1,0 +1,72 @@
+# Spanish dataset apps: every app in PCAPs/ES_android15_complete_capture_full_duration
+# (51 apps captured on Android 15). List to recapture them on another Android version:
+#   ./scripts/batch_capture_googleplay.sh apps/ES_dataset_apps_install.txt -a 17 -u
+
+# MUSIC_AND_AUDIO
+com.Project100Pi.themusicplayer
+com.aspiro.tidal
+com.audiomack
+com.dywx.larkplayer
+com.google.android.apps.youtube.music
+com.prisaradio.replicapp.loscuarenta
+com.spotify.music
+deezer.android.app
+es.rtve.playradio
+in.krosbits.musicolet
+
+# SOCIAL
+com.letterboxd.letterboxd
+com.meetup
+com.nextdoor
+com.reddit.frontpage
+com.zhiliaoapp.musically
+com.zhiliaoapp.musically.go
+org.joinmastodon.android
+
+# ENTERTAINMENT
+com.a3.sgt
+com.crunchyroll.crunchyroid
+com.flixole.android
+com.skyshowtime.skyshowtime.google
+com.valvesoftware.android.steam.community
+com.viki.android
+rtve.tablet.android
+tv.wuaki
+
+# NEWS_AND_MAGAZINES
+com.cope.radio
+com.dwarfplanet.bundle
+com.elpais.elpais
+com.gi.elmundo.main
+com.innologica.inoreader
+com.pocketwidget.veinte_minutos
+com.rtve.mas24
+com.substack.app
+flipboard.app
+
+# COMICS_and_BOOKS
+com.amazon.kindle
+com.audible.application
+com.obreey.reader
+
+# SHOPPING
+com.einnovation.temu
+com.elcorteingles.app
+com.glovo
+com.hm.goe
+com.justeat.app.es
+com.nike.omega
+com.ubercab.eats
+es.mercadona.tienda
+
+# COMMUNICATION
+com.Slack
+com.facebook.orca
+com.google.android.apps.tachyon
+us.zoom.videomeetings
+
+# BUSINESS
+com.trello
+
+# TOOLS
+com.android.chrome

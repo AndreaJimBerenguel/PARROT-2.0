@@ -3,9 +3,10 @@
 FROM golang:1.24-alpine AS builder
 RUN apk add --no-cache git make gcc musl-dev
 
-ARG COREDNS_REPO=https://github.com/AndreaJimBerenguel/coredns_traffic_analysis.git
-# Branch name, or a full commit SHA to pin an exact version
-ARG COREDNS_REF=feature/tls-keylog-support
+ARG COREDNS_REPO=https://github.com/AndreaJimBerenguel/coredns.git
+# Pinned commit of branch feature/tls-keylog-support (doh3 + shared TLS key log).
+# Use the branch name instead to always build its latest commit.
+ARG COREDNS_REF=95ff73ee3e39f4dc7cf2c87f1e82a0cbb0d67e76
 
 ADD --keep-git-dir=true ${COREDNS_REPO}#${COREDNS_REF} /go/src/github.com/coredns/coredns
 WORKDIR /go/src/github.com/coredns/coredns
